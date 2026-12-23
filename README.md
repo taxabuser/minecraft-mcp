@@ -113,7 +113,7 @@ You need JDK 25 and Node.js. Python is used only by the game tests.
 | Command | What it does |
 | --- | --- |
 | `./dev runClient` | Starts the game with the mod |
-| `./dev build` | Builds `build/libs/minecraftmcp-1.0.0.jar` |
+| `./dev build` | Builds `build/libs/minecraftmcp-1.0.1.jar` |
 | `npm test` in `bridge` | Tests the bridge |
 | `node tests/platform/check.js` | Tests the package and the mod's connection code without Minecraft |
 

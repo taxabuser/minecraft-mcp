@@ -1,6 +1,6 @@
 {
   "name": "minecraft-mcp-bridge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MCP server that lets an AI client build, look around and act in Minecraft Java through the Minecraft MCP mod",
   "keywords": ["mcp", "mcp-server", "modelcontextprotocol", "minecraft", "neoforge"],
   "license": "SEE LICENSE IN LICENSE",
