@@ -1,0 +1,41 @@
+# Push a tag such as v1.0.1 to publish the JAR on GitHub and the bridge on npm. The first npm version is published by hand.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write # npm trusted publishing, no stored token
+    steps:
+      - uses: actions/checkout@v4
+      - name: The tag must match gradle.properties
+        run: test "$GITHUB_REF_NAME" = "v$(sed -n 's/^mod_version=//p' gradle.properties)"
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - name: Publish the bridge
+        run: |
+          name="minecraft-mcp-bridge@${GITHUB_REF_NAME#v}"
+          if npm view "$name" version >/dev/null 2>&1; then echo "$name is already published"; exit 0; fi
+          npm publish ./out/npm/*.tgz --access public
+      - name: Publish the mod
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" out/mod/*.jar --generate-notes

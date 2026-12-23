@@ -1,0 +1,18 @@
+{
+  "origin": [0,80,0],
+  "seed": 42,
+  "preview": true,
+  "waitMs": 4000,
+  "mask": {"airOnly":true},
+  "pipeline": [
+    {"op":"heightmap","radius":32,"mode":"ground"},
+    {"op":"filter","where":"slope <= 1 && y >= 63 && hypot(x,z) > 8"},
+    {"op":"scatter","distance":7,"count":20},
+    {"op":"apply","scene":[
+      {"let":{"h":"3+site%4"},"group":[
+        {"kind":"box","size":[1,"h",1],"block":"polished_andesite"},
+        {"kind":"block","at":[0,"h",0],"block":"sea_lantern"}
+      ]}
+    ]}
+  ]
+}

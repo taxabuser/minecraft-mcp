@@ -1,0 +1,33 @@
+{
+  "preview":true, "origin":[0,156,0], "seed":83, "autoOrient":true,
+  "palette":["deepslate_tiles","polished_basalt","tuff","moss_block","verdant_froglight","oxidized_copper","warped_wart_block","amethyst_block","purple_stained_glass"],
+  "scene":[
+    {"kind":"field","at":[-45,-16,-19],"size":[91,22,39],
+     "where":"union(sphere((abs(x-45)-29)*.87,(y-16)*.93,z-19,13),sphere((abs(x-45)-22),y-13,z-19,9),5)+3*warp(wx/7,wy/6,wz/7,1.8)<1 && y<18+3*noise(wx/6,0,wz/6) && (y<20 || abs(wx)<40)",
+     "block":"=if(y>15,3,if(edge(wx/6,wy/7,wz/6)<.055,2,voronoi(wx/5,wy/8,wz/5)>.45))"},
+    {"kind":"spline","points":[[-39,4,0],[-23,5,0],[0,8,0],[23,5,0],[39,4,0]],
+     "block":"oxidized_cut_copper","section":["7+6*sin(pi*t)^8",3]},
+    {"kind":"spline","points":[[-39,6,0],[-23,7,0],[0,10,0],[23,7,0],[39,6,0]],
+     "block":"smooth_quartz","section":["7+6*sin(pi*t)^8",1]},
+    {"repeat":2,"let":{"side":"2*i-1"},"group":[
+      {"kind":"curve","block":"quartz_block","samples":350,
+       "xyz":["70*t-35","5+28*sin(pi*t)^2","side*(4+5*sin(pi*t))"],"radius":"1+sin(pi*t)"},
+      {"kind":"curve","block":"ochre_froglight","samples":350,
+       "xyz":["70*t-35","6+28*sin(pi*t)^2","side*(5+6*sin(pi*t))"]},
+      {"kind":"line","repeat":17,"when":"abs(i-8)>3","block":"waxed_cut_copper","let":{"f":"(i+2)/20"},
+       "points":[["70*f-35","6+3*sin(pi*f)","side*3"],["70*f-35","5+28*sin(pi*f)^2","side*(4+5*sin(pi*f))"]]},
+      {"kind":"curve","block":"smooth_quartz","samples":260,
+       "xyz":["60*t-30","4-12*sin(pi*t)","side*3"],"radius":"1+abs(cos(pi*t))"}
+    ]},
+    {"kind":"field","size":[23,23,7],"at":[-11,10,-3],
+     "where":"torus(x-11,z-3,y-11,9,1.6)<=0","block":"gold_block","trim":"ochre_froglight","alt":"z==3"},
+    {"kind":"ellipsoid","block":"pearlescent_froglight","at":[-3,18,-3],"size":[7,7,7]},
+    {"repeat":2,"step":[58,0,0],"at":[-29,3,0],"group":[
+      {"kind":"lsystem","repeat":7,"scatter":[18,6,4],"at":[-9,-3,-10],"axiom":"FX",
+       "rules":{"X":"F[+FX][&FX][/^FX][-FX]"},"angle":"24+rand()*22","iterations":3,
+       "length":"(2.4+rand()*1.8)/(1+.3*branch)","block":"=if(branch<2,5,if(branch==2,7,8))","radius":"branch==0"},
+      {"kind":"ellipsoid","repeat":22,"scatter":[21,8,2],"at":[-12,-2,4],"size":[4,4,4],
+       "block":"=if(noise(wx,wy,wz)>.87,4,6)"}
+    ]}
+  ]
+}

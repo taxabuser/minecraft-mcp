@@ -1,0 +1,19 @@
+{
+  "name": "minecraft-mcp-bridge",
+  "version": "1.0.0",
+  "description": "MCP server that lets an AI client build, look around and act in Minecraft Java through the Minecraft MCP mod",
+  "keywords": ["mcp", "mcp-server", "modelcontextprotocol", "minecraft", "neoforge"],
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "taxabuser (https://github.com/taxabuser)",
+  "homepage": "https://github.com/taxabuser/minecraft-mcp",
+  "repository": { "type": "git", "url": "git+https://github.com/taxabuser/minecraft-mcp.git", "directory": "bridge" },
+  "type": "module",
+  "bin": "main.js",
+  "files": ["*.js", "schema.json", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test --test-timeout=30000 --test-force-exit",
+    "prepack": "node -e \"fs.copyFileSync('../LICENSE','LICENSE')\"",
+    "postpack": "node -e \"fs.rmSync('LICENSE')\""
+  }
+}

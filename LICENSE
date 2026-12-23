@@ -1,0 +1,45 @@
+Minecraft MCP License
+Copyright (c) 2026 taxabuser. All rights reserved.
+Contact for permissions: https://github.com/taxabuser
+
+"The Software" means the Minecraft MCP mod, the minecraft-mcp-bridge package,
+their source code, documentation and example files in this repository.
+
+1. You may, free of charge:
+   a) download, install and run unmodified copies of the Software for personal,
+      non-commercial purposes;
+   b) read the source code and build unmodified copies from it for your own use;
+   c) publish videos, streams, screenshots and worlds made with the Software,
+      including monetized videos and streams;
+   d) share links to the official pages of the Software;
+   e) list the Software in a free modpack, if the file is downloaded from an
+      official page of the Software and is not included in the pack itself.
+
+2. You need prior written permission from the copyright holder to:
+   a) use the Software commercially, for example in a paid product or service,
+      on a monetized server, or in work for a client or an employer;
+   b) modify the Software or create works based on it;
+   c) redistribute, mirror, sell, rent or sublicense the Software or its parts;
+   d) use its code in other projects.
+
+3. Proposing changes. You may fork the repository on GitHub and modify the copy
+   only to submit the change to the copyright holder. By submitting it you
+   confirm that you have the right to do so, and grant the copyright holder a
+   perpetual, worldwide, royalty-free right to use, modify, distribute and
+   relicense your contribution as part of the Software.
+
+4. Keep this notice in every copy you make. The permissions in section 1 end if
+   you break these terms. They come back if you fix the violation within 30 days
+   of learning about it.
+
+5. Third-party components stay under their own licenses. The project is based on
+   the NeoForge MDK template, see TEMPLATE_LICENSE.txt in the repository. Nothing
+   here limits rights you have by law or under the GitHub Terms of Service.
+
+6. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. It lets an AI
+   change and delete things in your worlds. TO THE EXTENT PERMITTED BY LAW, THE
+   COPYRIGHT HOLDER IS NOT LIABLE FOR ANY DAMAGE OR LOSS OF DATA ARISING FROM ITS
+   USE.
+
+Not an official Minecraft product. Not approved by or associated with Mojang or
+Microsoft.
