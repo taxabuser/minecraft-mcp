@@ -8,7 +8,7 @@
   "homepage": "https://github.com/taxabuser/minecraft-mcp",
   "repository": { "type": "git", "url": "git+https://github.com/taxabuser/minecraft-mcp.git", "directory": "bridge" },
   "type": "module",
-  "bin": "main.js",
+  "bin": { "minecraft-mcp-bridge": "main.js" },
   "files": ["*.js", "schema.json", "LICENSE"],
   "engines": { "node": ">=18" },
   "scripts": {
